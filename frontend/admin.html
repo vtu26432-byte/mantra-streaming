@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Mantra.com</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">Mantra<span>.com</span> (Admin)</div>
+        <nav>
+            <a href="dashboard.html">To User View</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </nav>
+    </header>
+
+    <main style="padding: 2rem 4rem;">
+        <h1 style="margin-bottom: 2rem;">Admin Analytics</h1>
+        <div class="plans-container" style="margin-bottom: 4rem;">
+            <div class="plan-card">
+                <h3>Total Users</h3>
+                <p class="price" id="totalUsers">0</p>
+            </div>
+            <div class="plan-card featured">
+                <h3>Active Subs</h3>
+                <p class="price" id="activeSubs">0</p>
+            </div>
+            <div class="plan-card">
+                <h3>Revenue</h3>
+                <p class="price">₹<span id="totalRevenue">0</span></p>
+            </div>
+        </div>
+
+        <section class="admin-content-section">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                <h2>Manage Content</h2>
+                <button id="addContentBtn" class="btn-primary">Add New Content</button>
+            </div>
+            <table style="width: 100%; border-collapse: collapse; background: #1a242f; border-radius: 8px;">
+                <thead style="background: #111;">
+                    <tr style="text-align: left;">
+                        <th style="padding: 1rem;">Title</th>
+                        <th style="padding: 1rem;">Tier</th>
+                        <th style="padding: 1rem;">Category</th>
+                        <th style="padding: 1rem;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="contentList">
+                    <!-- Content will be injected here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Add Content Modal -->
+    <div id="contentModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 3000; align-items: center; justify-content: center;">
+        <div class="auth-container" style="max-width: 600px;">
+            <h2 id="modalTitle">Add Content</h2>
+            <form id="contentForm">
+                <input type="hidden" id="contentId">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="addTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="addDesc" required>
+                </div>
+                <div class="form-group">
+                    <label>Thumbnail URL</label>
+                    <input type="url" id="addThumb" required>
+                </div>
+                <div class="form-group">
+                    <label>Video URL</label>
+                    <input type="url" id="addVideo" required>
+                </div>
+                <div class="form-group">
+                    <label>Tier</label>
+                    <select id="addTier" style="width: 100%; padding: 0.8rem; background: #333; color: white; border: none; border-radius: 4px;">
+                        <option value="Basic">Basic</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-auth">Save Content</button>
+                <button type="button" id="closeModal" style="width: 100%; margin-top: 0.5rem; background: transparent; border: 1px solid #444; color: white;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

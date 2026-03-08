@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Mantra.com</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+    <header class="navbar">
+        <div class="logo">Mantra<span>.com</span></div>
+        <nav class="dashboard-nav">
+            <a href="index.html" style="opacity: 0.6;">&larr; Home</a>
+            <span id="welcome-msg" style="font-weight: 600; color: var(--accent-red);">Welcome, User</span>
+            <a href="#" id="logoutBtn" class="btn-primary" style="padding: 0.4rem 1rem; font-size: 0.85rem;">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="user-info-section" style="padding: 4rem 6%; background: linear-gradient(to right, var(--bg-surface), transparent); margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border);">
+            <div class="user-details fade-in">
+                <h2 id="userName" style="font-size: 2.5rem; margin-bottom: 0.5rem;">User Name</h2>
+                <p id="userEmail" style="color: var(--text-dim); margin-bottom: 1.5rem;">user@example.com</p>
+                <div class="subscription-status" style="display: inline-block; padding: 1.5rem; background: var(--bg-surface); border-radius: 12px; border: 1px solid var(--glass-border); border-left: 4px solid var(--accent-red);">
+                    <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem;">Current Plan</p>
+                    <strong id="currentPlan" style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;">None</strong>
+                    <p id="expiryInfo" style="display: none; font-size: 0.8rem; color: var(--text-dim);">Expires on: <span id="expiryDate" style="color: var(--text-main);"></span></p>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                        <button id="upgradeBtn" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Upgrade Plan</button>
+                        <button id="cancelSubBtn" style="display: none; background: transparent; border: 1px solid var(--glass-border); color: var(--text-dim); padding: 0.5rem 1rem; font-size: 0.8rem; border-radius: 8px; cursor: pointer; transition: 0.3s;">Cancel Subscription</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscription Selection (Hidden if subscribed) -->
+        <section id="subscription-picker" style="padding: 2rem 6%; display: none;">
+            <h2 class="fade-in">Ready to start watching? Choose a plan.</h2>
+            <div class="plans-container" style="margin-top: 2rem;">
+                <div class="plan-card fade-in" style="animation-delay: 0.1s;">
+                    <h3>Basic</h3>
+                    <p class="price">₹199</p>
+                    <button onclick="subscribe('Basic', 199)" class="btn-auth btn-primary">Subscribe Now</button>
+                </div>
+                <div class="plan-card featured fade-in" style="animation-delay: 0.3s;">
+                    <h3>Standard</h3>
+                    <p class="price">₹399</p>
+                    <button onclick="subscribe('Standard', 399)" class="btn-auth btn-primary">Subscribe Now</button>
+                </div>
+                <div class="plan-card fade-in" style="animation-delay: 0.5s;">
+                    <h3>Premium</h3>
+                    <p class="price">₹699</p>
+                    <button onclick="subscribe('Premium', 699)" class="btn-auth btn-primary">Subscribe Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Library -->
+        <section id="content-library" style="padding: 0 6% 4rem;">
+            <h2 class="fade-in" style="margin-bottom: 2rem;">Recommended Movies</h2>
+            <div id="moviesGrid" class="movies-grid fade-in" style="animation-delay: 0.2s;">
+                <!-- Content will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Video Player Modal -->
+    <div id="videoModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; align-items: center; justify-content: center; backdrop-filter: blur(20px);">
+        <div style="width: 90%; max-width: 1000px; position: relative; animation: zoomIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);">
+            <button id="closeVideo" style="position: absolute; top: -50px; right: 0; background: none; border: none; color: white; font-size: 2.5rem; cursor: pointer; transition: 0.3s; opacity: 0.6;">&times;</button>
+            <div class="video-wrapper" style="box-shadow: 0 20px 50px rgba(0,0,0,0.5); border-radius: 12px; overflow: hidden; background: #000;">
+                <video id="player" controls width="100%"></video>
+            </div>
+            <div id="videoMeta" style="margin-top: 1.5rem; padding: 1rem;">
+                <h3 id="videoTitle" style="font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--accent-red);">Movie Title</h3>
+                <p id="videoDesc" style="color: var(--text-dim); line-height: 1.4;">Description here...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mock Payment Modal -->
+    <div id="paymentModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 3000; align-items: center; justify-content: center; backdrop-filter: blur(10px);">
+        <div class="auth-container fade-in" style="margin: 0; width: 100%; max-width: 450px; background: var(--bg-surface); border: 1px solid var(--glass-border); padding: 3rem; border-radius: 20px;">
+            <h2 style="margin-bottom: 1rem;">Secure Payment</h2>
+            <p style="color: var(--text-dim); margin-bottom: 2rem;">Confirm your <strong id="selectedPlan" style="color: var(--accent-red);">Plan</strong> for <strong id="selectedPrice" style="color: var(--text-main);">Price</strong>.</p>
+            
+            <div style="margin-bottom: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px solid var(--glass-border);">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <div style="width: 45px; height: 30px; background: linear-gradient(45deg, #1a242f, #2c3e50); border-radius: 4px;"></div>
+                    <div style="flex: 1; height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px;"></div>
+                </div>
+                <div style="height: 10px; width: 60%; background: rgba(255,255,255,0.05); border-radius: 5px;"></div>
+            </div>
+
+            <button id="confirmPayment" class="btn-auth btn-primary" style="width: 100%; margin-bottom: 1rem;">Confirm & Activate</button>
+            <button id="cancelPayment" style="width: 100%; background: transparent; border: 1px solid var(--glass-border); color: var(--text-dim); padding: 0.8rem; border-radius: 8px; cursor: pointer; font-weight: 500;">Cancel</button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

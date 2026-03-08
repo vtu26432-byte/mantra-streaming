@@ -1,0 +1,15 @@
+{
+  "name": "mantra-fullstack",
+  "version": "1.0.0",
+  "description": "Premium Telugu Movie Streaming Platform",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "seed": "node backend/seed.js",
+    "install-all": "cd backend && npm install"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
